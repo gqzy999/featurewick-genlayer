@@ -1,0 +1,14 @@
+{
+  "dependencies": {
+    "genlayer-js": "^2.2.1",
+    "viem": "^2.58.14",
+    "vite": "^6.4.6"
+  },
+  "name": "featurewick",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --base=./",
+    "verify": "node verify.mjs"
+  }
+}

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>FeatureWick · Cargo feature inspector</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <b><i>///</i> FeatureWick</b><small>RUST　/　RELEASE ENGINEERING</small>
+    </header>
+    <h1>What pulls it in?</h1>
+    <p>
+      Find which Cargo switches activate a forbidden local feature. Trace the
+      shortest paths against a pinned crates.io release.
+    </p>
+    <main>
+      <section>
+        <strong>01　/　Build request</strong>
+        <div class="fields">
+          <label>Crate<input id="crate" value="log" /></label
+          ><label>Exact version<input id="version" value="0.4.22" /></label>
+        </div>
+        <label
+          >Enabled roots<input id="enable" value="kv_serde, max_level_info"
+        /></label>
+        <label>Forbidden features<input id="ban" value="std" /></label>
+        <p>
+          Separate names with commas. Defaults are off unless you include
+          <code>default</code>. Only explicit local feature keys are followed.
+        </p>
+        <div class="sign">
+          <small>Signer</small><button id="wallet"></button>
+        </div>
+        <button id="send">Run consensus check　→</button>
+      </section>
+      <section id="paper">
+        <small id="kind">LOCAL ILLUSTRATION · NOT VERIFIED</small>
+        <h2 id="verdict">Example path</h2>
+        <div id="paths"></div>
+        <p id="hint"></p>
+        <div id="source"></div>
+        <button id="export" hidden>Save evidence ↓</button>
+      </section>
+    </main>
+    <section class="log">
+      <div class="row">
+        <strong id="status" role="status"
+          >Ready · read a public example or submit your own.</strong
+        ><a id="tx" hidden target="_blank" rel="noopener">Transaction ↗</a
+        ><button id="resume">Resume</button>
+      </div>
+      <div class="row" id="examples">On-chain examples</div>
+      <div class="row">
+        <input id="owner" aria-label="Owner address" placeholder="0x…" /><input
+          id="lookup"
+          aria-label="Reference"
+          placeholder="Reference"
+        /><button id="read">Read finalized</button>
+      </div>
+      <details>
+        <summary>Raw contract record</summary>
+        <pre id="output"></pre>
+      </details>
+    </section>
+    <footer>
+      GenLayer · Stable Studionet 61999 · <a id="contract"></a> · Public inputs
+      · Test GEN deposit
+    </footer>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
