@@ -1,41 +1,59 @@
 {
-  "who": "0x6482edee8fCf7Da8Ef29Cd5003948c5bd43ffcFc",
   "transactions": [
     {
       "ref": "deploy",
-      "hash": "0x763449068a8bea2de811edb374f087874e1b75a4b77b120aa07902276f70fbd3",
+      "hash": "0x3c978fd62321d164e8d5c4997210b68a48596a282c4801160321c7a6b78925fc",
+      "who": "0x545063746f0bd7d15bf76108e536c8c9fb880f0f",
       "status": "FINALIZED",
       "result": "MAJORITY_AGREE",
       "execution": "SUCCESS",
       "leader_only": false,
-      "sender": "0x6482edee8fCf7Da8Ef29Cd5003948c5bd43ffcFc",
-      "to": "0x25743Ae624d75938d69996892689cbddaBA6bAC9",
+      "sender": "0x545063746F0bd7D15BF76108E536c8c9fb880F0f",
+      "to": "0x9E0aC4b1C6847Fd71Aa22614A3B81d0F8800D3ff",
       "votes": {
         "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
-        "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
-        "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
-        "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
-        "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle"
+        "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+        "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+        "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+        "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree"
       }
     },
     {
       "ref": "Trace",
-      "hash": "0xaac37b73974aac4144b500f0a60f8894a6e4ba8b2e73cd159388f7ef40fb7f52",
+      "hash": "0x95a9d9e3bee70d5329a9f786cc00d9e72a26f88b61b9be5ce3efc5772973b0dc",
+      "who": "0x545063746f0bd7d15bf76108e536c8c9fb880f0f",
       "status": "FINALIZED",
       "result": "MAJORITY_AGREE",
       "execution": "SUCCESS",
       "leader_only": false,
-      "sender": "0x6482edee8fCf7Da8Ef29Cd5003948c5bd43ffcFc",
-      "to": "0x25743Ae624d75938d69996892689cbddaBA6bAC9",
+      "sender": "0x545063746F0bd7D15BF76108E536c8c9fb880F0f",
+      "to": "0x9E0aC4b1C6847Fd71Aa22614A3B81d0F8800D3ff",
       "votes": {
-        "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
-        "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
-        "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
-        "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
-        "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+        "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+        "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+        "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+        "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+        "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree"
       },
       "state": {
+        "anchor": "a7a70ba024b9dc04c27ea2f0c0548feb474ec5c54bba33a7f72f873a39d07b24",
+        "event": "0x545063746f0bd7d15bf76108e536c8c9fb880f0f/Trace",
+        "fault": false,
+        "gate": "BLOCKED",
         "input": {
+          "ban": [
+            "std"
+          ],
+          "crate": "log",
+          "enable": [
+            "kv_serde",
+            "max_level_info"
+          ],
+          "version": "0.4.22"
+        },
+        "issued": false,
+        "plan": "0x545063746f0bd7d15bf76108e536c8c9fb880f0f/Trace",
+        "policy": {
           "ban": [
             "std"
           ],
@@ -71,6 +89,7 @@
           ],
           "status": "EXPOSED"
         },
+        "revision": 1,
         "snapshot": {
           "checksum": "a7a70ba024b9dc04c27ea2f0c0548feb474ec5c54bba33a7f72f873a39d07b24",
           "graph": {
@@ -128,22 +147,40 @@
     },
     {
       "ref": "Lean",
-      "hash": "0xf572ec8ec1fc1a76f6734b7f173bedd31073a91c35d7958c88edfb02755ec3cd",
+      "hash": "0x4fb62f89c3ee88d43855724f5b65b1d562badeef3b0a5e41c8d610b4ee377430",
+      "who": "0x545063746f0bd7d15bf76108e536c8c9fb880f0f",
       "status": "FINALIZED",
       "result": "MAJORITY_AGREE",
       "execution": "SUCCESS",
       "leader_only": false,
-      "sender": "0x6482edee8fCf7Da8Ef29Cd5003948c5bd43ffcFc",
-      "to": "0x25743Ae624d75938d69996892689cbddaBA6bAC9",
+      "sender": "0x545063746F0bd7D15BF76108E536c8c9fb880F0f",
+      "to": "0x9E0aC4b1C6847Fd71Aa22614A3B81d0F8800D3ff",
       "votes": {
-        "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+        "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+        "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+        "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
         "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
-        "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
-        "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
-        "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+        "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
       },
       "state": {
+        "anchor": "a7a70ba024b9dc04c27ea2f0c0548feb474ec5c54bba33a7f72f873a39d07b24",
+        "event": "0x545063746f0bd7d15bf76108e536c8c9fb880f0f/Lean",
+        "fault": false,
+        "gate": "APPROVED",
         "input": {
+          "ban": [
+            "std"
+          ],
+          "crate": "log",
+          "enable": [
+            "kv",
+            "max_level_warn"
+          ],
+          "version": "0.4.22"
+        },
+        "issued": true,
+        "plan": "0x545063746f0bd7d15bf76108e536c8c9fb880f0f/Lean",
+        "policy": {
           "ban": [
             "std"
           ],
@@ -167,6 +204,116 @@
           ],
           "status": "CLEAR"
         },
+        "revision": 1,
+        "snapshot": {
+          "checksum": "a7a70ba024b9dc04c27ea2f0c0548feb474ec5c54bba33a7f72f873a39d07b24",
+          "graph": {
+            "kv": [],
+            "kv_serde": [
+              "kv_std",
+              "value-bag/serde",
+              "serde"
+            ],
+            "kv_std": [
+              "std",
+              "kv",
+              "value-bag/error"
+            ],
+            "kv_sval": [
+              "kv",
+              "value-bag/sval",
+              "sval",
+              "sval_ref"
+            ],
+            "kv_unstable": [
+              "kv",
+              "value-bag"
+            ],
+            "kv_unstable_serde": [
+              "kv_serde",
+              "kv_unstable_std"
+            ],
+            "kv_unstable_std": [
+              "kv_std",
+              "kv_unstable"
+            ],
+            "kv_unstable_sval": [
+              "kv_sval",
+              "kv_unstable"
+            ],
+            "max_level_debug": [],
+            "max_level_error": [],
+            "max_level_info": [],
+            "max_level_off": [],
+            "max_level_trace": [],
+            "max_level_warn": [],
+            "release_max_level_debug": [],
+            "release_max_level_error": [],
+            "release_max_level_info": [],
+            "release_max_level_off": [],
+            "release_max_level_trace": [],
+            "release_max_level_warn": [],
+            "std": []
+          },
+          "yanked": false
+        },
+        "source": "https://index.crates.io/3/l/log"
+      }
+    },
+    {
+      "ref": "Review",
+      "hash": "0x2459c569a6cfdc7f9526e0e0978a3e7ac3a61a345ddd3a5fd6e6219ff400f0a3",
+      "who": "0x0ff38cf3c01676d7b8f1cf3683100f1e4b1f5047",
+      "status": "FINALIZED",
+      "result": "MAJORITY_AGREE",
+      "execution": "SUCCESS",
+      "leader_only": false,
+      "sender": "0x0Ff38cf3C01676d7B8f1Cf3683100F1E4B1f5047",
+      "to": "0x9E0aC4b1C6847Fd71Aa22614A3B81d0F8800D3ff",
+      "votes": {
+        "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+        "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+        "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+        "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+        "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle"
+      },
+      "state": {
+        "anchor": "a7a70ba024b9dc04c27ea2f0c0548feb474ec5c54bba33a7f72f873a39d07b24",
+        "event": "0x0ff38cf3c01676d7b8f1cf3683100f1e4b1f5047/Review",
+        "fault": false,
+        "gate": "APPROVED",
+        "input": {
+          "owner": "0x545063746f0bd7d15bf76108e536c8c9fb880f0f",
+          "plan": "Lean",
+          "revision": 1
+        },
+        "issued": true,
+        "plan": "0x545063746f0bd7d15bf76108e536c8c9fb880f0f/Lean",
+        "policy": {
+          "ban": [
+            "std"
+          ],
+          "crate": "log",
+          "enable": [
+            "kv",
+            "max_level_warn"
+          ],
+          "version": "0.4.22"
+        },
+        "result": {
+          "active": [
+            "kv",
+            "max_level_warn"
+          ],
+          "disable": [],
+          "paths": {},
+          "retain": [
+            "kv",
+            "max_level_warn"
+          ],
+          "status": "CLEAR"
+        },
+        "revision": 2,
         "snapshot": {
           "checksum": "a7a70ba024b9dc04c27ea2f0c0548feb474ec5c54bba33a7f72f873a39d07b24",
           "graph": {
@@ -224,22 +371,39 @@
     },
     {
       "ref": "Typo",
-      "hash": "0x3d62f08e5946891427939b7dd4f429fdbaa66c2779ebeaccc61caa37dd665e01",
+      "hash": "0x2c7a1f98a5fc3cfa6934cb4c31160dff7987c2f799f4ad94b0316f4f44757a51",
+      "who": "0x545063746f0bd7d15bf76108e536c8c9fb880f0f",
       "status": "FINALIZED",
       "result": "MAJORITY_AGREE",
       "execution": "SUCCESS",
       "leader_only": false,
-      "sender": "0x6482edee8fCf7Da8Ef29Cd5003948c5bd43ffcFc",
-      "to": "0x25743Ae624d75938d69996892689cbddaBA6bAC9",
+      "sender": "0x545063746F0bd7D15BF76108E536c8c9fb880F0f",
+      "to": "0x9E0aC4b1C6847Fd71Aa22614A3B81d0F8800D3ff",
       "votes": {
-        "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
-        "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
-        "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
-        "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree",
-        "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+        "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+        "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+        "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+        "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+        "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle"
       },
       "state": {
+        "anchor": "a7a70ba024b9dc04c27ea2f0c0548feb474ec5c54bba33a7f72f873a39d07b24",
+        "event": "0x545063746f0bd7d15bf76108e536c8c9fb880f0f/Typo",
+        "fault": false,
+        "gate": "BLOCKED",
         "input": {
+          "ban": [
+            "missing_flag"
+          ],
+          "crate": "log",
+          "enable": [
+            "kv"
+          ],
+          "version": "0.4.22"
+        },
+        "issued": false,
+        "plan": "0x545063746f0bd7d15bf76108e536c8c9fb880f0f/Typo",
+        "policy": {
           "ban": [
             "missing_flag"
           ],
@@ -255,6 +419,7 @@
           ],
           "status": "UNKNOWN"
         },
+        "revision": 1,
         "snapshot": {
           "checksum": "a7a70ba024b9dc04c27ea2f0c0548feb474ec5c54bba33a7f72f873a39d07b24",
           "graph": {
@@ -311,5 +476,6 @@
       }
     }
   ],
-  "address": "0x25743Ae624d75938d69996892689cbddaBA6bAC9"
+  "who": "0x545063746f0bd7d15bf76108e536c8c9fb880f0f",
+  "address": "0x9E0aC4b1C6847Fd71Aa22614A3B81d0F8800D3ff"
 }

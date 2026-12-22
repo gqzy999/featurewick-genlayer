@@ -1,10 +1,27 @@
 {
-  "hash": "0xc7855fae9879adecdef16877c66e9b26445ad098115f4a3bd5074da8cd015bc1",
+  "hash": "0x3cd99f74c7c0e3116d54249b05c62339c1f86c9e94a8a0a99af1d88ffaa9e81c",
   "who": "0x6482edee8fCf7Da8Ef29Cd5003948c5bd43ffcFc",
-  "status": "FINALIZED · SUCCESS · MAJORITY_AGREE · State verified",
-  "ref": "2a3a5a38c596",
+  "status": "FINALIZED",
+  "ref": "6b8611127e98",
   "state": {
+    "anchor": "a7a70ba024b9dc04c27ea2f0c0548feb474ec5c54bba33a7f72f873a39d07b24",
+    "event": "0x6482edee8fcf7da8ef29cd5003948c5bd43ffcfc/6b8611127e98",
+    "fault": false,
+    "gate": "APPROVED",
     "input": {
+      "ban": [
+        "std"
+      ],
+      "crate": "log",
+      "enable": [
+        "kv_sval",
+        "max_level_debug"
+      ],
+      "version": "0.4.22"
+    },
+    "issued": true,
+    "plan": "0x6482edee8fcf7da8ef29cd5003948c5bd43ffcfc/6b8611127e98",
+    "policy": {
       "ban": [
         "std"
       ],
@@ -29,6 +46,7 @@
       ],
       "status": "CLEAR"
     },
+    "revision": 1,
     "snapshot": {
       "checksum": "a7a70ba024b9dc04c27ea2f0c0548feb474ec5c54bba33a7f72f873a39d07b24",
       "graph": {
@@ -82,5 +100,17 @@
       "yanked": false
     },
     "source": "https://index.crates.io/3/l/log"
+  },
+  "result": "MAJORITY_AGREE",
+  "execution": "SUCCESS",
+  "leader_only": false,
+  "sender": "0x6482edee8fCf7Da8Ef29Cd5003948c5bd43ffcFc",
+  "to": "0x9E0aC4b1C6847Fd71Aa22614A3B81d0F8800D3ff",
+  "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle"
   }
 }

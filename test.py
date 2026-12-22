@@ -1,10 +1,11 @@
-"""Replay finalized observations without a VM, network or signing key."""
-import json
+"""Offline replay of recorded observations. No live consensus is simulated."""
 from pathlib import Path
+import json
 
 source = Path("contract.py").read_text().split("class ")[0]
 exec(source.replace("from genlayer import *", ""))
-records = json.loads(Path("network.json").read_text())["transactions"][1:]
+log = json.loads(Path("network.json").read_text())
+states = {t["ref"]:t["state"] for t in log["transactions"][1:]}
 
 
 def rejects(fn, *args):
@@ -15,20 +16,17 @@ def rejects(fn, *args):
     raise AssertionError(args)
 
 
-for tx in records:
-    record = tx["state"]
-    data = record["input"]
-    prepare(data)
-    observed = record["snapshot"] if "snapshot" in record else normalize(data, record["rows"])
-    assert solve(data, observed) == record["result"]
-    print(tx["ref"], record["result"]["status"])
-
-assert [x["state"]["result"]["status"] for x in records] == ["EXPOSED","CLEAR","UNKNOWN"]
-d = records[0]["state"]["input"]
-assert prepare(d) == "https://index.crates.io/3/l/log"
-rejects(prepare, dict(d, crate="../log"))
-fixture = {"graph":{"a":["b"],"b":["a","z"],"z":[],"c":["dep:z"]},"yanked":False}
-r = solve(dict(d, enable=["a","c"], ban=["z"]), fixture)
-assert r["paths"] == {"a":[["a","b","z"]]} and r["retain"] == ["c"]
-assert solve(d, {"yanked":True,"graph":{}})["status"] == "YANKED"
-rejects(snapshot, d, "")
+for event in states.values():
+    assert prepare(event["policy"]) == event["source"]
+    assert solve(event["policy"],event["snapshot"]) == event["result"]
+assert states["Trace"]["gate"]=="BLOCKED"
+assert states["Typo"]["gate"]=="BLOCKED"
+assert states["Review"]["revision"]==2
+assert states["Review"]["policy"]==states["Lean"]["policy"]
+old = states["Lean"]
+d, snap = old["policy"],old["snapshot"]
+assert evaluate(old,d,dict(snap,yanked=True))["gate"]=="REVOKED"
+assert evaluate(old,d,{})["gate"]=="UNVERIFIED"
+drift = evaluate(old,d,dict(snap,checksum="changed"))
+assert drift["gate"]=="REVOKED" and evaluate(drift,d,snap)["fault"]
+rejects(prepare,dict(d,crate="../log"))

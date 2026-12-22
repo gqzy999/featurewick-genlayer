@@ -75,19 +75,20 @@ function showLink(hash) {
   $("tx").hidden = !hash;
   if (hash) $("tx").href = base + "tx/" + hash;
 }
-async function read(who, ref, expected) {
+async function read(who, ref, expected, fn = "get") {
   if (!/^0x[0-9a-f]{40}$/i.test(who) || !/^[a-z0-9]{1,24}$/i.test(ref))
     throw Error("Enter an address and an alphanumeric reference.");
   tell("Reading finalized state…");
   $("output").textContent = "";
   const raw = await reader.readContract({
     address,
-    functionName: "get",
+    functionName: fn,
     args: [who, ref],
     transactionHashVariant: "latest-final",
   });
   if (!raw) throw Error("No finalized record for this owner and reference.");
   const record = JSON.parse(raw);
+  if (fn === "current") [who, ref] = record.event.split("/");
   if (
     expected &&
     Object.keys(expected).some(
@@ -125,8 +126,8 @@ async function track(t) {
     if (x?.statusName === "FINALIZED") {
       if (
         x.result_name !== "MAJORITY_AGREE" ||
-        x.consensus_data?.leader_receipt?.at(-1)?.execution_result !==
-          "SUCCESS" ||
+        x.consensus_data?.leader_receipt?.findLast((r) => r.mode === "leader")
+          ?.execution_result !== "SUCCESS" ||
         x.leader_only !== false ||
         x.from_address.toLowerCase() !== t.who.toLowerCase() ||
         x.to_address.toLowerCase() !== address.toLowerCase()
@@ -151,12 +152,12 @@ $("resume").onclick = () =>
     if (!t) throw Error("No pending transaction in this browser.");
     return track(JSON.parse(t));
   });
-$("send").onclick = () =>
+function send(override) {
   action(async () => {
     if (localStorage.getItem(key))
       throw Error("Resume your pending transaction first.");
     const who = account,
-      input = collect(),
+      input = override || collect(),
       ref = crypto.randomUUID().replaceAll("-", "").slice(0, 12);
     if (!who) throw Error("Connect your wallet first.");
     tell("Checking network and consensus deposit…");
@@ -196,17 +197,19 @@ $("send").onclick = () =>
     localStorage.setItem(key, JSON.stringify(t));
     await track(t);
   });
+}
+$("send").onclick = () => send();
 function boot() {
   reset();
   $("owner").value = net.who;
   $("lookup").value = samples[0][0];
-  for (const [ref] of samples) {
+  for (const [, ref] of samples) {
     const b = document.createElement("button");
     b.textContent = ref + " ↗";
     b.onclick = () =>
       action(() => {
         showLink(net.transactions.find((x) => x.ref === ref)?.hash);
-        return read(net.who, ref);
+        return read(net.transactions.find((x) => x.ref === ref).who, ref);
       });
     $("examples").append(b);
   }
@@ -257,23 +260,33 @@ function paths(all) {
 }
 function render(record) {
   const r = record.result;
-  for (const [k, v] of Object.entries(record.input))
+  for (const [k, v] of Object.entries(record.policy))
     $(k).value = Array.isArray(v) ? v.join(", ") : v;
   $("kind").textContent =
-    "FINALIZED / " + record.input.crate + " @ " + record.input.version;
-  $("verdict").textContent = r.status;
+    "FINALIZED / " + record.policy.crate + " @ " + record.policy.version;
+  $("verdict").textContent = record.gate;
+  const [owner, plan] = record.plan.split("/");
+  $("kind").textContent += " · v" + record.revision + " · " + r.status;
+  $("latest").hidden = $("review").hidden = false;
+  $("latest").onclick = () =>
+    action(() => {
+      showLink();
+      return read(owner, plan, null, "current");
+    });
+  $("review").onclick = () => send({ owner, plan, revision: record.revision });
   paths(Object.values(r.paths || {}).flat());
   $("hint").textContent = r.names
     ? "Unknown keys · " + r.names.join(", ")
-    : r.status === "YANKED"
-      ? "Release withdrawn."
+    : !r.active
+      ? "No release clearance. Check the latest gate."
       : "Disable · " +
         (r.disable.join(", ") || "none") +
         "\nRetain · " +
         (r.retain.join(", ") || "none") +
         "\nActive before changes · " +
         r.active.join(", ");
-  $("source").textContent = record.source + " · " + record.snapshot.checksum;
+  $("source").textContent =
+    record.source + " · " + (record.snapshot.checksum || "No snapshot");
   $("export").hidden = false;
   const data = {
     address,
@@ -300,6 +313,6 @@ document.querySelector("main").oninput = () => {
   paths([]);
   $("source").textContent = "";
   $("hint").textContent = "";
-  $("export").hidden = true;
+  $("export").hidden = $("latest").hidden = $("review").hidden = true;
 };
 boot();

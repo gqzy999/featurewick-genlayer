@@ -1,5 +1,55 @@
 [
- ["Trace",{"crate":"log","version":"0.4.22","enable":["kv_serde","max_level_info"],"ban":["std"]}],
- ["Lean",{"crate":"log","version":"0.4.22","enable":["kv","max_level_warn"],"ban":["std"]}],
- ["Typo",{"crate":"log","version":"0.4.22","enable":["kv"],"ban":["missing_flag"]}]
+  [
+    0,
+    "Trace",
+    {
+      "crate": "log",
+      "version": "0.4.22",
+      "enable": [
+        "kv_serde",
+        "max_level_info"
+      ],
+      "ban": [
+        "std"
+      ]
+    }
+  ],
+  [
+    0,
+    "Lean",
+    {
+      "crate": "log",
+      "version": "0.4.22",
+      "enable": [
+        "kv",
+        "max_level_warn"
+      ],
+      "ban": [
+        "std"
+      ]
+    }
+  ],
+  [
+    1,
+    "Review",
+    {
+      "owner": "0x545063746f0bd7d15bf76108e536c8c9fb880f0f",
+      "plan": "Lean",
+      "revision": 1
+    }
+  ],
+  [
+    0,
+    "Typo",
+    {
+      "crate": "log",
+      "version": "0.4.22",
+      "enable": [
+        "kv"
+      ],
+      "ban": [
+        "missing_flag"
+      ]
+    }
+  ]
 ]

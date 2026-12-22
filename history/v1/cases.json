@@ -1,0 +1,5 @@
+[
+ ["Trace",{"crate":"log","version":"0.4.22","enable":["kv_serde","max_level_info"],"ban":["std"]}],
+ ["Lean",{"crate":"log","version":"0.4.22","enable":["kv","max_level_warn"],"ban":["std"]}],
+ ["Typo",{"crate":"log","version":"0.4.22","enable":["kv"],"ban":["missing_flag"]}]
+]

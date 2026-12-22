@@ -72,8 +72,25 @@ def solve(d, snap):
             "retain":sorted(set(d["enable"])-set(remove))}
 
 
+def evaluate(old, data, snap):
+    result = solve(data, snap) if snap else {"status":"UNVERIFIED"}
+    anchor = old.get("anchor") or snap.get("checksum","")
+    fault = old.get("fault",False) or bool(snap and snap["checksum"] != anchor)
+    if fault:
+        result = {"status":"CHECKSUM_DRIFT"}
+    passed = result["status"] == "CLEAR"
+    gate = "APPROVED" if passed else "BLOCKED"
+    if result["status"] == "UNVERIFIED":
+        gate = "UNVERIFIED"
+    elif not passed and old.get("issued"):
+        gate = "REVOKED"
+    return {"result":result,"gate":gate,"anchor":anchor,"fault":fault,
+            "issued":passed or old.get("issued",False)}
+
+
 class FeatureWick(gl.Contract):
     records: TreeMap[str, str]
+    latest: TreeMap[str, str]
 
     def __init__(self):
         pass
@@ -83,21 +100,45 @@ class FeatureWick(gl.Contract):
         check(ref.isascii() and ref.isalnum() and 1 <= len(ref) <= 24)
         key = str(gl.message.sender_address).lower() + "/" + ref
         check(not self.records.get(key, "") and len(payload) <= 2400)
-        data = json.loads(payload)
+        request = json.loads(payload)
+        plan = key
+        data = request
+        old = {}
+        if sorted(request) == ["owner","plan","revision"]:
+            plan = request["owner"].lower()+"/"+request["plan"]
+            old = json.loads(self.latest[plan])
+            check(type(request["revision"]) is int and old["revision"] == request["revision"])
+            data = old["policy"]
         url = prepare(data)
 
         def observe():
-            response = gl.nondet.web.get(url)
-            check(response.status == 200)
-            return pack(snapshot(data, response.body.decode("utf-8")))
+            try:
+                response = gl.nondet.web.get(url)
+                if response.status == 200:
+                    return pack(snapshot(data, response.body.decode("utf-8")))
+            except Exception:
+                pass
+            return "{}"
 
         def validate(proposal):
             return isinstance(proposal, gl.vm.Return) and proposal.calldata == observe()
 
-        raw = gl.vm.run_nondet_unsafe(observe, validate)
-        snap = json.loads(raw)
-        self.records[key] = pack({"input":data,"source":url,"snapshot":snap,"result":solve(data,snap)})
+        snap = json.loads(gl.vm.run_nondet_unsafe(observe, validate))
+        entry = evaluate(old, data, snap)
+        entry.update({"input":request,"policy":data,"source":url,"snapshot":snap,
+                      "plan":plan,"event":key,"revision":old.get("revision",0)+1})
+        self.latest[plan] = pack(entry)
+        self.records[key] = pack(entry)
 
     @gl.public.view
     def get(self, owner: str, ref: str) -> str:
         return self.records.get(owner.lower() + "/" + ref, "")
+
+    @gl.public.view
+    def current(self, owner: str, ref: str) -> str:
+        return self.latest.get(owner.lower() + "/" + ref, "")
+
+    @gl.public.view
+    def permit(self, owner: str, ref: str) -> str:
+        raw = self.latest.get(owner.lower() + "/" + ref, "")
+        return raw if raw and json.loads(raw)["gate"] == "APPROVED" else ""

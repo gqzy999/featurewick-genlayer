@@ -1,68 +1,59 @@
 # FeatureWick
 
-[Stable Studionet](https://explorer-studio.genlayer.com/address/0x25743Ae624d75938d69996892689cbddaBA6bAC9) · [Contract](contract.py) · [Cases](cases.json) · [Evidence](network.json)
+[Open FeatureWick](https://gqzy999.github.io/featurewick-genlayer/) · [Contract](https://explorer-studio.genlayer.com/address/0x9E0aC4b1C6847Fd71Aa22614A3B81d0F8800D3ff) · [Source](contract.py) · [Records](network.json)
 
-A Rust maintainer can check a proposed feature list before approving a constrained build. One transitive edge can turn on a forbidden feature even when the top-level configuration omits it.
+A Rust release owner can publish a feature policy for one pinned crate. A downstream builder can independently refresh that policy and check whether the release still qualifies without trusting a screenshot or the original publisher's server.
 
-Start with Node 24, `npm ci` and `npm run dev`. Read **Trace** to see why log 0.4.22 activates std via kv_serde → kv_std → std. Removing kv_serde leaves max_level_info available. **Lean** demonstrates a clean set and **Typo** refuses to certify an unknown key. Attach a browser wallet to the signer line to inspect another release. Export the record to keep the graph and release checksum with a build review.
+## Release gate
 
-## What the certificate covers
+Read Trace to inspect why log 0.4.22 activates std through kv_serde → kv_std → std. The traversal finds a shortest witness per offending root and forbidden key. Under the additive local graph model every offending root must be removed. Lean has no such path. Review is a second address checking Lean at revision 1. Typo blocks an unknown feature.
 
-Supply a lowercase crate, numeric x.y.z version, and 1–10 distinct names each for enabled roots and forbidden keys. The contract constructs a fixed-host crates.io sparse index URL. Validators independently fetch that release and compare the merged features and features2 map, yanked flag and registry checksum. Missing releases and failed requests produce no usable clearance.
+Enter a lowercase crate name, a numeric x.y.z version and two comma-separated lists of 1–10 explicit feature keys each. Defaults are off unless default is listed. Attach a browser wallet to write. Latest gate reads the current revision. Recheck on chain uses the original policy and requires the exact current revision. Any address may refresh. A stale refresh fails. Export saves the selected snapshot. Resume checks a pending hash in the same browser.
 
-Breadth-first traversal from each root yields a shortest witness per reachable banned key. Under the add-only local graph model every offending root must be disabled, and every other root may be retained. CLEAR and EXPOSED refer only to explicit keys in that snapshot. UNKNOWN and YANKED provide no pass. The graph is limited to 160 keys.
+## Integration boundary
 
-Assume default features off unless default is explicitly listed. Dependency edges, implicit optional features, target resolution and workspace feature unification are outside scope. Check the real build with Cargo before shipping. A checksum is registry metadata, not an independent audit of downloaded bytes. A release can be yanked after observation. Tests include cycles, unknown names, a yanked fixture and malformed URLs.
+Only permit(owner,ref) on the original plan returns the latest APPROVED record. All other states return an empty string. Require a recent successful refresh before building. A receipt for an older event cannot authorize a new release. There is no automatic scheduler. Failed transactions do not replace prior state.
 
+Validators independently fetch the official crates.io sparse index and compare the pinned release checksum, merged features and features2 graph and withdrawal flag. Unrelated releases may differ. Agreed unavailable data yields UNVERIFIED. A yanked release or changed checksum blocks new clearance and revokes previous approval. Checksum drift permanently quarantines that plan. A restored release can clear a prior withdrawal if the checksum still matches. The offline tests exercise withdrawal, unavailable data and checksum drift using fixtures.
 
-## Contract interface
+Only explicit local feature keys are followed, up to 160 keys. This excludes dependency features, implicit optional dependencies, target resolution and workspace unification. Run Cargo on the actual build. Consensus cannot detect a uniformly incorrect registry response.
 
-Stable Studionet (61999) · https://studio.genlayer.com/api
+## Calling the contract
 
-`submit(ref, payload)` writes once per sender and reference. Use 1–24 ASCII letters or digits and a JSON string up to 2400 characters. An immutable record appears only after successful execution. Use a fresh reference for a revision. Read `get(owner, ref)` at latest-final. An empty string means no such record. Example for a funded genlayer-js 2.2.1 Studionet client with signing enabled:
+Stable Studionet 61999 · https://studio.genlayer.com/api
+
+[Examples](cases.json) are ordered triples of signer index, event reference and input. Replace the example addresses throughout when running your own sequence. A reference is unique per sender, 1–24 ASCII alphanumeric characters. Each successful write stores an immutable event. To read the latest state call current with the original creator and opening reference. Event keys use the lowercase sender address, a slash and the case-sensitive reference.
+
+With a funded genlayer-js 2.2.1 client on Studionet:
 
 ```js
-const address = "0x25743Ae624d75938d69996892689cbddaBA6bAC9"
-const input = {
-  "crate": "log",
-  "version": "0.4.22",
-  "enable": [
-    "kv_serde",
-    "max_level_info"
-  ],
-  "ban": [
-    "std"
-  ]
-}
-const ref = crypto.randomUUID().replaceAll("-", "").slice(0, 18)
+const address = "0x9E0aC4b1C6847Fd71Aa22614A3B81d0F8800D3ff"
+const [actor, ref, input] = cases[0]
 const fees = await client.estimateTransactionFees({})
 const hash = await client.writeContract({
   address, functionName: "submit", args: [ref, JSON.stringify(input)],
   value: 0n, leaderOnly: false, fees
 })
-// After checking the receipt as in verify.mjs, use the sender's address.
+// Check finality and execution before reading, as in verify.mjs.
 const raw = await client.readContract({
-  address, functionName: "get", args: [owner, ref],
+  address, functionName: "get", args: [senderAddress, ref],
   transactionHashVariant: "latest-final"
 })
 ```
 
-All inputs are public. Contract call value is zero. The protocol requires a test GEN consensus deposit. A finalized transaction can still fail. Require FINALIZED, SUCCESS, MAJORITY_AGREE and a matching readback before using a result.
+Inputs are public. The application receives no value. Studionet charges a consensus deposit in test GEN. Use Node 24 with npm ci and npm run verify for read-only checks of deployment bytes, receipts, sender, target and finalized readbacks. Run python3 test.py for offline checks. The recorded scenarios use controlled test signers, not independent human witnesses.
 
-## Reproduction
+[Earlier deployment](history/v1/network.json) · [Earlier source](history/v1/contract.py). Historical files refer to their own deployment.
 
-Run `python3 test.py` offline for deterministic checks using recorded observations. Run `npm ci` with Node 24 and `npm run verify` for read-only RPC checks of deployment bytes, sender, destination, receipts and finalized state. No signer is required for verification.
+Run npm run dev locally or npm run build for static hosting. The [browser transaction](browser.json) used Chromium and an injected EIP-1193 adapter with a separate faucet signer. Extension-specific dialogs were not tested.
 
-Run `npm run build` for the static site. The Pages workflow expects GitHub Actions as the publishing source. The app uses an injected EIP-1193 wallet. Check the fee prompt and choose Resume after a timeout or reload in the same browser. The pending transaction is stored locally. Preserve the explorer link before clearing browser storage.
+## Studionet transactions
 
-[Browser record](browser.json) was produced with Chromium and an injected EIP-1193 test adapter backed by a separate faucet-funded signer. The receipt and state were recovered through Resume using the original hash and request. Direct extension UX was not tested.
-
-Source SHA-256 `f7d2da2a601e9c5be3c892581eb367e06fb653287fd95d7fc6e3ef0f3810cc44`
-
-| Reference | Result | Explorer |
+| Event | Outcome | Explorer |
 |---|---|---|
-| deploy | Deployment | [0x763449068a…](https://explorer-studio.genlayer.com/tx/0x763449068a8bea2de811edb374f087874e1b75a4b77b120aa07902276f70fbd3) |
-| Trace | EXPOSED | [0xaac37b7397…](https://explorer-studio.genlayer.com/tx/0xaac37b73974aac4144b500f0a60f8894a6e4ba8b2e73cd159388f7ef40fb7f52) |
-| Lean | CLEAR | [0xf572ec8ec1…](https://explorer-studio.genlayer.com/tx/0xf572ec8ec1fc1a76f6734b7f173bedd31073a91c35d7958c88edfb02755ec3cd) |
-| Typo | UNKNOWN | [0x3d62f08e59…](https://explorer-studio.genlayer.com/tx/0x3d62f08e5946891427939b7dd4f429fdbaa66c2779ebeaccc61caa37dd665e01) |
-| 2a3a5a38c596 | CLEAR | [0xc7855fae98…](https://explorer-studio.genlayer.com/tx/0xc7855fae9879adecdef16877c66e9b26445ad098115f4a3bd5074da8cd015bc1) |
+| deploy | Deployment | [0x3c978fd623…](https://explorer-studio.genlayer.com/tx/0x3c978fd62321d164e8d5c4997210b68a48596a282c4801160321c7a6b78925fc) |
+| Trace | BLOCKED | [0x95a9d9e3be…](https://explorer-studio.genlayer.com/tx/0x95a9d9e3bee70d5329a9f786cc00d9e72a26f88b61b9be5ce3efc5772973b0dc) |
+| Lean | APPROVED | [0x4fb62f89c3…](https://explorer-studio.genlayer.com/tx/0x4fb62f89c3ee88d43855724f5b65b1d562badeef3b0a5e41c8d610b4ee377430) |
+| Review | APPROVED | [0x2459c569a6…](https://explorer-studio.genlayer.com/tx/0x2459c569a6cfdc7f9526e0e0978a3e7ac3a61a345ddd3a5fd6e6219ff400f0a3) |
+| Typo | BLOCKED | [0x2c7a1f98a5…](https://explorer-studio.genlayer.com/tx/0x2c7a1f98a5fc3cfa6934cb4c31160dff7987c2f799f4ad94b0316f4f44757a51) |
+| 6b8611127e98 | APPROVED | [0x3cd99f74c7…](https://explorer-studio.genlayer.com/tx/0x3cd99f74c7c0e3116d54249b05c62339c1f86c9e94a8a0a99af1d88ffaa9e81c) |
